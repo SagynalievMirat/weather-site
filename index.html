@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <form id="search-form" class="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.3-4.3"></path>
+        </svg>
+        <input id="search-input" type="text" placeholder="Search city..." autocomplete="off" aria-label="Search city">
+      </form>
+
+      <div class="current">
+        <div id="current-icon" class="current-icon">⛅</div>
+        <div id="current-temp" class="current-temp">--°<span>C</span></div>
+        <div class="city-row">
+          <span id="city">—</span>
+          <span id="day">—</span>
+        </div>
+        <ul class="details">
+          <li id="condition">—</li>
+          <li id="min-temp">Min Temperature – —</li>
+          <li id="max-temp">Max Temperature – —</li>
+        </ul>
+      </div>
+
+      <div class="bottom-stats">
+        <div class="stat">
+          <img src="images/humidity.svg" alt="" class="stat-icon">
+          <div class="stat-text">
+            <span id="humidity" class="stat-value">--%</span>
+            <span class="stat-label">Humidity</span>
+          </div>
+        </div>
+        <div class="stat">
+          <img src="images/wind.svg" alt="" class="stat-icon">
+          <div class="stat-text">
+            <span id="wind" class="stat-value">-- km/h</span>
+            <span class="stat-label">Wind Speed</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <nav class="tabs">
+        <button class="tab" data-tab="today">Today</button>
+        <button class="tab active" data-tab="week">Week</button>
+      </nav>
+
+      <div id="forecast" class="forecast"></div>
+
+      <h2>Today's Overview</h2>
+      <div class="overview">
+        <div class="card">
+          <h3>Air Quality Index</h3>
+          <div id="aqi-value" class="card-value">--</div>
+          <div id="aqi-status" class="card-status">--</div>
+          <span class="card-icon" aria-hidden="true">😷</span>
+        </div>
+        <div class="card">
+          <h3>UV Index</h3>
+          <div id="uv-value" class="card-value">--</div>
+          <div id="uv-status" class="card-status">--</div>
+          <span class="card-icon" aria-hidden="true">☀️</span>
+        </div>
+        <div class="card">
+          <h3>Pressure (hpa)</h3>
+          <div id="pressure-value" class="card-value">--</div>
+          <div id="pressure-status" class="card-status">--</div>
+          <span class="card-icon" aria-hidden="true">🌡️</span>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="card">
+          <h3>Precipitation</h3>
+          <svg id="chart" class="chart" viewBox="0 0 400 150" aria-label="Precipitation chart for the next 24 hours"></svg>
+        </div>
+        <div class="card">
+          <h3>Sunrise &amp; Sunset</h3>
+          <div class="sun-row">
+            <span class="sun-icon" aria-hidden="true">🌅</span>
+            <div>
+              <div class="sun-label">Sunrise</div>
+              <div id="sunrise" class="sun-time">--</div>
+            </div>
+          </div>
+          <div class="sun-row">
+            <span class="sun-icon" aria-hidden="true">🌇</span>
+            <div>
+              <div class="sun-label">Sunset</div>
+              <div id="sunset" class="sun-time">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="error" class="error" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
